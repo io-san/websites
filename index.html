@@ -457,14 +457,41 @@
       }
     });
 
-    // 5. タスクバーのタブでウィンドウを最前面へ
-    function focusWindow(index) {
+  // 5. タスクバーのタブでウィンドウを開閉（トグル）する
+    function toggleWindow(index) {
       const windows = document.querySelectorAll('.draggable-window');
-      if (windows[index]) {
-        windows[index].style.display = 'block';
-        windows[index].style.zIndex = ++topZ;
+      const tabs = document.querySelectorAll('.task-tab');
+      const win = windows[index];
+      const tab = tabs[index];
+      if (!win || !tab) return;
+
+      const isHidden = (win.style.display === 'none');
+      if (isHidden) {
+        // 閉じていたら開いて最前面へ
+        win.style.display = 'block';
+        win.style.zIndex = ++topZ;
+        tab.classList.add('active');
+      } else {
+        // 開いていたら閉じる
+        win.style.display = 'none';
+        tab.classList.remove('active');
       }
     }
+
+    // ウィンドウ右上の「最小化」「閉じる」ボタンでも閉じられるようにする
+    document.querySelectorAll('.draggable-window').forEach((win, index) => {
+      const tabs = document.querySelectorAll('.task-tab');
+      const closeBtn = win.querySelector('button[aria-label="Close"]');
+      const minBtn = win.querySelector('button[aria-label="Minimize"]');
+
+      const hideWin = () => {
+        win.style.display = 'none';
+        if (tabs[index]) tabs[index].classList.remove('active');
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', hideWin);
+      if (minBtn) minBtn.addEventListener('click', hideWin);
+    });
 
     // 6. 右端の時計
     function updateClock() {
