@@ -3,38 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <title>みねくらふと鯖公式 | まいくらしましょうね</title>
-
-  <!-- Google検索結果の説明文（80〜120文字目安） -->
-  <meta name="description" content="24時間稼働中（嘘）のマインクラフトマルチ鯖「みねくらふと鯖」公式サイト！">
-
-  <!-- Google検索結果＆ブラウザタブのアイコン（正方形のPNG推奨） -->
+  <meta name="description" content="24時間稼働中(嘘)のマインクラフト鯖「みねくらふと鯖」公式サイト！">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/favicon.png">
 
-  <!-- ★ 98.css の読み込み（これだけでWin95/98風のUIになるわ！） -->
+  <!-- 98.css と 日本語ドットフォントの読み込み -->
   <link rel="stylesheet" href="https://unpkg.com/98.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 
   <style>
-    /* 98.cssに任せないレイアウト用の最小限のCSS */
-    body body {
-      background-color: #008080; /* 定番のデスクトップ背景色 */
+    body {
+      background-color: #008080;
       margin: 0;
       height: 100vh;
       overflow: hidden;
-      background-color: #008080;
     }
 
-/* ボタンや入力欄も含めて全部ドットフォントにする設定 */
-body, button, input, select, textarea, .window, .title-bar, legend {
-  font-family: 'DotGothic16', "MS PGothic", sans-serif !important;
-  -webkit-font-smoothing: none;
-  font-smooth: never;
-}
+    /* 全部ドットフォントにする設定 */
+    body, button, input, select, textarea, .window, .title-bar, legend {
+      font-family: 'DotGothic16', "MS PGothic", sans-serif !important;
+      -webkit-font-smoothing: none;
+      font-smooth: never;
+    }
 
-    /* ウィンドウを画面上に自由に配置・ドラッグできるようにする設定 */
     .draggable-window {
       position: absolute;
     }
@@ -44,7 +37,6 @@ body, button, input, select, textarea, .window, .title-bar, legend {
       user-select: none;
     }
 
-    /* 人数表示用のボックス */
     .player-box {
       background-color: #ffffff;
       padding: 10px;
@@ -62,19 +54,134 @@ body, button, input, select, textarea, .window, .title-bar, legend {
     .status-online { color: #008000; font-weight: bold; }
     .status-offline { color: #ff0000; font-weight: bold; }
 
-    /* 下部のタスクバー */
+    /* タスクバー本体 */
     .taskbar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: 32px;
+      height: 34px;
       background-color: #c0c0c0;
       border-top: 2px solid #ffffff;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       padding: 2px 6px;
       z-index: 9999;
+    }
+
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .start-btn {
+      display: flex !important;
+      align-items: center;
+      gap: 5px;
+      font-weight: bold;
+      padding: 2px 8px !important;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .start-btn img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .taskbar-divider {
+      width: 2px;
+      height: 22px;
+      border-left: 1px solid #808080;
+      border-right: 1px solid #ffffff;
+    }
+
+    .task-tab {
+      min-width: 130px;
+      height: 26px;
+      text-align: left !important;
+      padding: 2px 8px !important;
+      display: flex !important;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .tray-area {
+      height: 24px;
+      padding: 0 10px;
+      border-top: 1px solid #808080;
+      border-left: 1px solid #808080;
+      border-right: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    /* スタートメニュー */
+    .start-menu {
+      position: fixed;
+      bottom: 36px;
+      left: 4px;
+      width: 210px;
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+      display: none;
+      z-index: 10000;
+    }
+
+    .start-menu.open {
+      display: flex;
+    }
+
+    .start-menu-sidebar {
+      width: 26px;
+      background: linear-gradient(180deg, #000080, #1084d0);
+      color: #ffffff;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      padding: 8px 4px;
+      font-weight: bold;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .start-menu-items {
+      flex: 1;
+      list-style: none;
+      margin: 0;
+      padding: 4px;
+    }
+
+    .start-menu-items li a,
+    .start-menu-items li button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      box-shadow: none !important;
+      padding: 6px 8px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .start-menu-items li a:hover,
+    .start-menu-items li button:hover {
+      background-color: #000080;
+      color: #ffffff;
     }
   </style>
 </head>
@@ -92,17 +199,14 @@ body, button, input, select, textarea, .window, .title-bar, legend {
     </div>
     <div class="window-body">
       <p style="margin-top: 0;">状態: <span id="server-status">確認中...</span></p>
-      
       <div class="player-box">
         <div style="font-size: 12px; color: #555;">現在のオンライン人数</div>
         <span class="player-count" id="player-num">-- / --</span> 人
       </div>
-
       <div style="display: flex; justify-content: flex-end; gap: 6px;">
         <button onclick="fetchServerStatus()">手動更新</button>
       </div>
     </div>
-    <!-- 98.css特有のウィンドウ下部ステータスバー -->
     <div class="status-bar">
       <p class="status-bar-field">自動更新: 60秒間隔</p>
       <p class="status-bar-field" id="version-info">Java版対応</p>
@@ -122,7 +226,7 @@ body, button, input, select, textarea, .window, .title-bar, legend {
       <fieldset>
         <legend>マルチプレイ接続アドレス</legend>
         <div class="field-row" style="justify-content: space-between;">
-          <input id="ip-input" type="text" value="play.example.net" readonly style="width: 210px; font-weight: bold;" />
+          <input id="ip-input" type="text" value="hanamisaki-mc.net" readonly style="width: 210px; font-weight: bold;" />
           <button onclick="copyIP()">コピー</button>
         </div>
       </fieldset>
@@ -130,74 +234,127 @@ body, button, input, select, textarea, .window, .title-bar, legend {
     </div>
   </div>
 
-  <!-- タスクバー -->
-  <div class="taskbar">
-    <button style="font-weight: bold; padding: 0 12px;">スタート</button>
+  <!-- ★ここから「2」のスタートメニューとタスクバー -->
+  <div class="start-menu" id="start-menu">
+    <div class="start-menu-sidebar">HanamiSaki 95</div>
+    <ul class="start-menu-items">
+      <li><a href="https://discord.gg/あなたの招待コード" target="_blank">💬 公式Discordに参加</a></li>
+      <li><a href="https://x.com/あなたのID" target="_blank">🐦 公式X (Twitter)</a></li>
+      <li><button onclick="copyIP()">📋 サーバーIPをコピー</button></li>
+      <hr style="margin: 4px 0;">
+      <li><button onclick="location.reload()">🔄 再起動 (リロード)</button></li>
+    </ul>
   </div>
 
-<script>
-  // ★ここをプロデューサーのサーバーアドレス（.netドメインなど）に書き換えなさい！
-  const SERVER_IP = "mc.hypixel.net"; 
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-btn" id="start-btn" onclick="toggleStartMenu()">
+        <img src="start-icon.png" alt="logo">
+        <span>スタート</span>
+      </button>
+      <div class="taskbar-divider"></div>
+      <button class="task-tab" onclick="focusWindow(0)">⛏️ サーバーステータス</button>
+      <button class="task-tab" onclick="focusWindow(1)">🌐 サーバー接続情報</button>
+    </div>
+    <div class="tray-area">
+      <span>🟢</span>
+      <span id="taskbar-clock">00:00</span>
+    </div>
+  </div>
 
-  document.getElementById("ip-input").value = SERVER_IP;
+  <!-- ★スクリプト（すべて合体済み） -->
+  <script>
+    // サーバーアドレス（必要なら書き換えなさい！）
+    const SERVER_IP = "hanamisaki-mc.net"; 
+    document.getElementById("ip-input").value = SERVER_IP;
 
-  // マイクラサーバーの人数を取得する処理
-  async function fetchServerStatus() {
-    const statusEl = document.getElementById("server-status");
-    const numEl = document.getElementById("player-num");
-    const verEl = document.getElementById("version-info");
-    statusEl.textContent = "通信中...";
+    // 1. マイクラサーバーの人数取得
+    async function fetchServerStatus() {
+      const statusEl = document.getElementById("server-status");
+      const numEl = document.getElementById("player-num");
+      const verEl = document.getElementById("version-info");
+      statusEl.textContent = "通信中...";
 
-    try {
-      const response = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`);
-      const data = await response.json();
+      try {
+        const response = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`);
+        const data = await response.json();
 
-      if (data.online) {
-        statusEl.textContent = "● オンライン稼働中";
-        statusEl.className = "status-online";
-        numEl.textContent = `${data.players.online} / ${data.players.max}`;
-        if (data.version) verEl.textContent = `Ver: ${data.version}`;
-      } else {
-        statusEl.textContent = "■ オフライン";
+        if (data.online) {
+          statusEl.textContent = "● オンライン稼働中";
+          statusEl.className = "status-online";
+          numEl.textContent = `${data.players.online} / ${data.players.max}`;
+          if (data.version) verEl.textContent = `Ver: ${data.version}`;
+        } else {
+          statusEl.textContent = "■ オフライン";
+          statusEl.className = "status-offline";
+          numEl.textContent = "0 / 0";
+        }
+      } catch (error) {
+        statusEl.textContent = "取得エラー";
         statusEl.className = "status-offline";
-        numEl.textContent = "0 / 0";
       }
-    } catch (error) {
-      statusEl.textContent = "取得エラー";
-      statusEl.className = "status-offline";
     }
-  }
 
-  // IPコピー機能
-  function copyIP() {
-    navigator.clipboard.writeText(SERVER_IP);
-    const msg = document.getElementById("copy-msg");
-    msg.textContent = "アドレスをコピーしたわよ！";
-    setTimeout(() => msg.textContent = "", 3000);
-  }
+    // 2. IPコピー機能
+    function copyIP() {
+      navigator.clipboard.writeText(SERVER_IP);
+      const msg = document.getElementById("copy-msg");
+      msg.textContent = "アドレスをコピーしたわよ！";
+      setTimeout(() => msg.textContent = "", 3000);
+    }
 
-  fetchServerStatus();
-  setInterval(fetchServerStatus, 60000);
+    fetchServerStatus();
+    setInterval(fetchServerStatus, 60000);
 
-  // ウィンドウドラッグ＆最前面化処理
-  let topZ = 10;
-  document.querySelectorAll('.draggable-window').forEach(win => {
-    const bar = win.querySelector('.title-bar');
-    win.addEventListener('mousedown', () => win.style.zIndex = ++topZ);
-    bar.addEventListener('mousedown', e => {
-      // タイトルバーのボタンクリック時はドラッグしない
-      if (e.target.tagName === 'BUTTON') return;
-      let shiftX = e.clientX - win.getBoundingClientRect().left;
-      let shiftY = e.clientY - win.getBoundingClientRect().top;
-      function onMouseMove(ev) {
-        win.style.left = ev.pageX - shiftX + 'px';
-        win.style.top = ev.pageY - shiftY + 'px';
-      }
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', () => document.removeEventListener('mousemove', onMouseMove), { once: true });
+    // 3. ウィンドウのドラッグ＆最前面化
+    let topZ = 10;
+    document.querySelectorAll('.draggable-window').forEach(win => {
+      const bar = win.querySelector('.title-bar');
+      win.addEventListener('mousedown', () => win.style.zIndex = ++topZ);
+      bar.addEventListener('mousedown', e => {
+        if (e.target.tagName === 'BUTTON') return;
+        let shiftX = e.clientX - win.getBoundingClientRect().left;
+        let shiftY = e.clientY - win.getBoundingClientRect().top;
+        function onMouseMove(ev) {
+          win.style.left = ev.pageX - shiftX + 'px';
+          win.style.top = ev.pageY - shiftY + 'px';
+        }
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', () => document.removeEventListener('mousemove', onMouseMove), { once: true });
+      });
     });
-  });
-</script>
 
+    // 4. スタートメニューの開閉
+    function toggleStartMenu() {
+      document.getElementById("start-menu").classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("start-menu");
+      const btn = document.getElementById("start-btn");
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove("open");
+      }
+    });
+
+    // 5. タスクバーのタブでウィンドウを最前面へ
+    function focusWindow(index) {
+      const windows = document.querySelectorAll('.draggable-window');
+      if (windows[index]) {
+        windows[index].style.display = 'block';
+        windows[index].style.zIndex = ++topZ;
+      }
+    }
+
+    // 6. 右端の時計
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById("taskbar-clock").textContent = `${hours}:${minutes}`;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+  </script>
 </body>
 </html>
