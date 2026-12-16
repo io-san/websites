@@ -73,8 +73,8 @@
     }
 
     .splash-main-logo {
-      width: 480px;
-      max-width: 90vw;
+      width: 750px;
+      max-width: 92vw;
       height: auto;
       mix-blend-mode: multiply; /* 画像の白背景を透明化して空に馴染ませる */
       margin-bottom: 16px;
@@ -503,13 +503,13 @@
     updateClock();
     setInterval(updateClock, 10000);
 
-    // 7. Winecraft 95 起動画面アニメーション（1行ずつ表示版）
+// 7. Winecraft 95 起動画面アニメーション（行ごとの表示間隔カスタマイズ版）
     const biosMessages = [
-      "CPU : Redstone Processor 3.20GHz",
-      "Memory Test : 65536K OK",
-      "Detecting Primary Master ... Minecraft World Data",
-      "Checking Server Status (hanamisaki-mc.net) ... OK",
-      "Starting Winecraft 95..."
+      { text: "CPU : Redstone Processor 3.20GHz", delay: 150 },
+      { text: "Memory Test : 65536K OK", delay: 450 }, // メモリチェックっぽく少し溜める
+      { text: "Detecting Primary Master ... Minecraft World Data", delay: 250 },
+      { text: "Checking Server Status (hanamisaki-mc.net) ... OK", delay: 600 }, // 通信確認っぽく長めに溜める
+      { text: "Starting Winecraft 95...", delay: 300 }
     ];
 
     let bootTimers = [];
@@ -519,24 +519,29 @@
       const biosPhase = document.getElementById("bios-phase");
       const splashPhase = document.getElementById("splash-phase");
 
-      biosMessages.forEach((msg, index) => {
+      let totalDelay = 0;
+
+      biosMessages.forEach((item) => {
+        totalDelay += item.delay; // 行ごとの待ち時間を足していく
         const t = setTimeout(() => {
           const line = document.createElement("div");
-          line.textContent = msg;
+          line.textContent = item.text;
           logEl.appendChild(line);
-        }, index * 280);
+        }, totalDelay);
         bootTimers.push(t);
       });
 
+      // 最後の行が出てから 0.6秒後 にロゴ画面へ切り替え（自動計算）
       const tSplash = setTimeout(() => {
         biosPhase.style.display = "none";
         splashPhase.style.display = "flex";
-      }, 1700);
+      }, totalDelay + 600);
       bootTimers.push(tSplash);
 
+      // ロゴ画面を 2.3秒間 見せてからデスクトップへ
       const tEnd = setTimeout(() => {
         finishBoot();
-      }, 4000);
+      }, totalDelay + 2900);
       bootTimers.push(tEnd);
     }
 
