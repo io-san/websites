@@ -257,6 +257,18 @@
       font-size: 13px;
       cursor: pointer;
     }
+    /* BIOS画面の点滅カーソル（入力中の文字の真後ろを追いかける設定） */
+    #bios-log div:last-child::after {
+      content: "_";
+      font-weight: bold;
+      margin-left: 2px;
+      animation: bios-blink 0.6s steps(1) infinite;
+}
+
+@keyframes bios-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
 
     .start-menu-items li a:hover,
     .start-menu-items li button:hover {
@@ -458,7 +470,7 @@
     updateClock();
     setInterval(updateClock, 10000);
 
-    // 7. Winecraft 95 起動画面アニメーション
+ // 7. Winecraft 95 起動画面アニメーション（1文字ずつタイピング版）
     const biosMessages = [
       "CPU : Redstone Processor 3.20GHz",
       "Memory Test : 65536K OK",
@@ -474,24 +486,41 @@
       const biosPhase = document.getElementById("bios-phase");
       const splashPhase = document.getElementById("splash-phase");
 
-      biosMessages.forEach((msg, index) => {
-        const t = setTimeout(() => {
+      const charSpeed = 28;   // 1文字あたりのスピード（ミリ秒：数字を小さくすると速くなるわ）
+      const linePause = 200;  // 1行打ち終わったあとの小休止（ミリ秒）
+      let currentDelay = 250; // 最初の文字が打ち始まるまでの待ち時間
+
+      biosMessages.forEach((msg) => {
+        // 新しい行の箱を作るタイミングを予約
+        const lineStartTimer = setTimeout(() => {
           const line = document.createElement("div");
-          line.textContent = msg;
           logEl.appendChild(line);
-        }, index * 280);
-        bootTimers.push(t);
+
+          // 1文字ずつ順番に追加していく
+          for (let i = 0; i < msg.length; i++) {
+            const charTimer = setTimeout(() => {
+              line.textContent += msg[i];
+            }, i * charSpeed);
+            bootTimers.push(charTimer);
+          }
+        }, currentDelay);
+
+        bootTimers.push(lineStartTimer);
+        // 次の行が始まる時間を「文字数 × 1文字の速度 + 行間の休み」分だけ後ろにずらす
+        currentDelay += msg.length * charSpeed + linePause;
       });
 
+      // 全部打ち終わってから少し余韻を残してロゴ画面へ切り替え
       const tSplash = setTimeout(() => {
         biosPhase.style.display = "none";
         splashPhase.style.display = "flex";
-      }, 1700);
+      }, currentDelay + 350);
       bootTimers.push(tSplash);
 
+      // ロゴ画面を2.3秒見せてからデスクトップを表示
       const tEnd = setTimeout(() => {
         finishBoot();
-      }, 4000);
+      }, currentDelay + 2650);
       bootTimers.push(tEnd);
     }
 
