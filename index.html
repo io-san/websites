@@ -19,13 +19,19 @@
 
   <style>
     /* 98.cssに任せないレイアウト用の最小限のCSS */
-    body {
+    body body {
       background-color: #008080; /* 定番のデスクトップ背景色 */
       margin: 0;
       height: 100vh;
       overflow: hidden;
-      font-family: "MS PGothic", "Meiryo", sans-serif;
     }
+
+/* ボタンや入力欄も含めて全部ドットフォントにする設定 */
+body, button, input, select, textarea, .window, .title-bar, legend {
+  font-family: 'DotGothic16', "MS PGothic", sans-serif !important;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
 
     /* ウィンドウを画面上に自由に配置・ドラッグできるようにする設定 */
     .draggable-window {
