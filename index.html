@@ -208,8 +208,8 @@
       </div>
     </div>
     <div class="status-bar">
-      <p class="status-bar-field">自動更新: 60秒間隔</p>
-      <p class="status-bar-field" id="version-info">Java版対応</p>
+      <p class="status-bar-field">60秒間隔</p>
+      <p class="status-bar-field" id="version-info">Java版only</p>
     </div>
   </div>
 
@@ -239,7 +239,6 @@
     <div class="start-menu-sidebar">winecrat 95</div>
     <ul class="start-menu-items">
       <li><a href="https://discord.gg/6FQNGdKgQD" target="_blank">💬 公式Discordに参加</a></li>
-      <li><a href="https://x.com/あなたのID" target="_blank">🐦 公式X (Twitter)</a></li>
       <li><button onclick="copyIP()">📋 サーバーIPをコピー</button></li>
       <hr style="margin: 4px 0;">
       <li><button onclick="location.reload()">🔄 再起動 (リロード)</button></li>
@@ -299,7 +298,7 @@
     function copyIP() {
       navigator.clipboard.writeText(SERVER_IP);
       const msg = document.getElementById("copy-msg");
-      msg.textContent = "アドレスをコピーしたわよ！";
+      msg.textContent = "アドレスをコピーしたよ！";
       setTimeout(() => msg.textContent = "", 3000);
     }
 
