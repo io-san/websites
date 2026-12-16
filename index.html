@@ -478,6 +478,30 @@
       }
     }
 
+// 5. タスクバーのタブでウィンドウを開閉（トグル）する
+    function toggleWindow(index) {
+      const windows = document.querySelectorAll('.draggable-window');
+      const tabs = document.querySelectorAll('.task-tab');
+      const win = windows[index];
+      const tab = tabs[index];
+      if (!win || !tab) return;
+
+      const isHidden = (getComputedStyle(win).display === 'none');
+      if (isHidden) {
+        win.style.display = 'block';
+        win.style.zIndex = ++topZ;
+        tab.classList.add('active');
+      } else {
+        win.style.display = 'none';
+        tab.classList.remove('active');
+      }
+    }
+
+    // 古い関数名で呼ばれても動くようにする保険
+    function focusWindow(index) {
+      toggleWindow(index);
+    }
+
     // ウィンドウ右上の「最小化」「閉じる」ボタンでも閉じられるようにする
     document.querySelectorAll('.draggable-window').forEach((win, index) => {
       const tabs = document.querySelectorAll('.task-tab');
@@ -492,7 +516,6 @@
       if (closeBtn) closeBtn.addEventListener('click', hideWin);
       if (minBtn) minBtn.addEventListener('click', hideWin);
     });
-
     // 6. 右端の時計
     function updateClock() {
       const now = new Date();
