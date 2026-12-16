@@ -15,19 +15,100 @@
 
   <style>
     body {
-      background-color: #008080;
+      background-color: #008080; /* Win95定番のデスクトップ背景色 */
       margin: 0;
       height: 100vh;
       overflow: hidden;
     }
 
-    /* 全部ドットフォントにする設定 */
+    /* 画面全体の文字を角ばったドットフォントにする設定 */
     body, button, input, select, textarea, .window, .title-bar, legend {
       font-family: 'DotGothic16', "MS PGothic", sans-serif !important;
       -webkit-font-smoothing: none;
       font-smooth: never;
     }
 
+    /* === 1. 起動画面（BIOS ＆ Winecraft 95 スプラッシュ） === */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      color: #cccccc;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* 第1段階：黒いBIOS画面 */
+    #bios-phase {
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    /* 第2段階：Winecraft 95 ロゴ画面 */
+    #splash-phase {
+      display: none;
+      flex: 1;
+      background: linear-gradient(180deg, #5b87c7 0%, #9fc3eb 65%, #d6e6f7 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .splash-main-logo {
+      width: 340px;
+      max-width: 80vw;
+      height: auto;
+      mix-blend-mode: multiply; /* 画像の白背景を透明化して空に馴染ませる */
+      margin-bottom: 16px;
+    }
+
+    .splash-subtext {
+      font-size: 15px;
+      font-weight: bold;
+      color: #000080;
+      letter-spacing: 1px;
+    }
+
+    /* 画面最下部の青いローディングバー */
+    .boot-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background-color: #000080;
+      overflow: hidden;
+    }
+
+    .boot-progress-runner {
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, #000080, #66a3ff, #ffffff, #66a3ff, #000080);
+      animation: win95-loading 1.4s linear infinite;
+    }
+
+    @keyframes win95-loading {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
+    .skip-hint {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      padding: 3px 8px;
+      z-index: 2;
+    }
+
+    /* === 2. デスクトップ上のウィンドウ === */
     .draggable-window {
       position: absolute;
     }
@@ -54,7 +135,7 @@
     .status-online { color: #008000; font-weight: bold; }
     .status-offline { color: #ff0000; font-weight: bold; }
 
-    /* タスクバー本体 */
+    /* === 3. 下部のタスクバー ＆ スタートメニュー === */
     .taskbar {
       position: fixed;
       bottom: 0;
@@ -124,7 +205,6 @@
       font-size: 13px;
     }
 
-    /* スタートメニュー */
     .start-menu {
       position: fixed;
       bottom: 36px;
@@ -187,6 +267,29 @@
 </head>
 <body>
 
+  <!-- === 1. 起動画面（BIOS画面 → Winecraft 95 ロゴ起動画面） === -->
+  <div id="boot-screen" onclick="finishBoot()" title="クリックでスキップ">
+    <div class="skip-hint">クリックでスキップ ▶▶</div>
+
+    <!-- 第1段階：黒いBIOS画面 -->
+    <div id="bios-phase">
+      <div>Winecraft Modular BIOS v4.51PG, An Energy Star Ally</div>
+      <div>Copyright (C) 1995-2026, HanamiSaki-MC Server Corp.</div>
+      <br>
+      <div id="bios-log"></div>
+    </div>
+
+    <!-- 第2段階：Winecraft 95 ロゴ起動画面 -->
+    <div id="splash-phase">
+      <img class="splash-main-logo" src="winecraft95-logo.png" alt="Winecraft 95">
+      <div class="splash-subtext">Minecraft Multiplayer Operating System</div>
+      <div class="boot-progress-bar">
+        <div class="boot-progress-runner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === 2. デスクトップのウィンドウ群 === -->
   <!-- ウィンドウ1：マイクラ サーバーステータス -->
   <div class="window draggable-window" style="top: 40px; left: 40px; width: 320px; z-index: 2;">
     <div class="title-bar">
@@ -208,8 +311,8 @@
       </div>
     </div>
     <div class="status-bar">
-      <p class="status-bar-field">60秒間隔</p>
-      <p class="status-bar-field" id="version-info">Java版only</p>
+      <p class="status-bar-field">自動更新: 60秒間隔</p>
+      <p class="status-bar-field" id="version-info">Java版対応</p>
     </div>
   </div>
 
@@ -234,11 +337,12 @@
     </div>
   </div>
 
-  <!-- ★ここから「2」のスタートメニューとタスクバー -->
+  <!-- === 3. スタートメニュー ＆ タスクバー === -->
   <div class="start-menu" id="start-menu">
-    <div class="start-menu-sidebar">winecrat 95</div>
+    <div class="start-menu-sidebar">Winecraft 95</div>
     <ul class="start-menu-items">
-      <li><a href="https://discord.gg/6FQNGdKgQD" target="_blank">💬 公式Discordに参加</a></li>
+      <li><a href="https://discord.gg/あなたの招待コード" target="_blank">💬 公式Discordに参加</a></li>
+      <li><a href="https://x.com/あなたのID" target="_blank">🐦 公式X (Twitter)</a></li>
       <li><button onclick="copyIP()">📋 サーバーIPをコピー</button></li>
       <hr style="margin: 4px 0;">
       <li><button onclick="location.reload()">🔄 再起動 (リロード)</button></li>
@@ -261,10 +365,9 @@
     </div>
   </div>
 
-  <!-- ★スクリプト（すべて合体済み） -->
+  <!-- === 4. JavaScript（起動演出・人数取得・ウィンドウ操作） === -->
   <script>
-    // サーバーアドレス（必要なら書き換えなさい！）
-    const SERVER_IP = "hanamisaki-mc.net"; 
+    const SERVER_IP = "hanamisaki-mc.net";
     document.getElementById("ip-input").value = SERVER_IP;
 
     // 1. マイクラサーバーの人数取得
@@ -298,7 +401,7 @@
     function copyIP() {
       navigator.clipboard.writeText(SERVER_IP);
       const msg = document.getElementById("copy-msg");
-      msg.textContent = "アドレスをコピーしたよ！";
+      msg.textContent = "アドレスをコピーしたわよ！";
       setTimeout(() => msg.textContent = "", 3000);
     }
 
@@ -354,6 +457,55 @@
     }
     updateClock();
     setInterval(updateClock, 10000);
+
+    // 7. Winecraft 95 起動画面アニメーション
+    const biosMessages = [
+      "CPU : Redstone Processor 3.20GHz",
+      "Memory Test : 65536K OK",
+      "Detecting Primary Master ... Minecraft World Data",
+      "Checking Server Status (hanamisaki-mc.net) ... OK",
+      "Starting Winecraft 95..."
+    ];
+
+    let bootTimers = [];
+
+    function runBootSequence() {
+      const logEl = document.getElementById("bios-log");
+      const biosPhase = document.getElementById("bios-phase");
+      const splashPhase = document.getElementById("splash-phase");
+
+      biosMessages.forEach((msg, index) => {
+        const t = setTimeout(() => {
+          const line = document.createElement("div");
+          line.textContent = msg;
+          logEl.appendChild(line);
+        }, index * 280);
+        bootTimers.push(t);
+      });
+
+      const tSplash = setTimeout(() => {
+        biosPhase.style.display = "none";
+        splashPhase.style.display = "flex";
+      }, 1700);
+      bootTimers.push(tSplash);
+
+      const tEnd = setTimeout(() => {
+        finishBoot();
+      }, 4000);
+      bootTimers.push(tEnd);
+    }
+
+    function finishBoot() {
+      bootTimers.forEach(t => clearTimeout(t));
+      const bootScreen = document.getElementById("boot-screen");
+      if (bootScreen) {
+        bootScreen.style.transition = "opacity 0.3s";
+        bootScreen.style.opacity = "0";
+        setTimeout(() => bootScreen.remove(), 300);
+      }
+    }
+
+    runBootSequence();
   </script>
 </body>
 </html>
