@@ -48,6 +48,19 @@
       line-height: 1.6;
     }
 
+    /* BIOS画面の点滅カーソル */
+    #bios-log div:last-child::after {
+      content: "_";
+      font-weight: bold;
+      margin-left: 2px;
+      animation: bios-blink 0.6s steps(1) infinite;
+    }
+
+    @keyframes bios-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
     /* 第2段階：Winecraft 95 ロゴ画面 */
     #splash-phase {
       display: none;
@@ -60,7 +73,7 @@
     }
 
     .splash-main-logo {
-      width: 500px;
+      width: 480px;
       max-width: 90vw;
       height: auto;
       mix-blend-mode: multiply; /* 画像の白背景を透明化して空に馴染ませる */
@@ -168,8 +181,8 @@
     }
 
     .start-btn img {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       object-fit: contain;
       mix-blend-mode: multiply;
     }
@@ -257,18 +270,6 @@
       font-size: 13px;
       cursor: pointer;
     }
-    /* BIOS画面の点滅カーソル（入力中の文字の真後ろを追いかける設定） */
-    #bios-log div:last-child::after {
-      content: "_";
-      font-weight: bold;
-      margin-left: 2px;
-      animation: bios-blink 0.6s steps(1) infinite;
-}
-
-@keyframes bios-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
 
     .start-menu-items li a:hover,
     .start-menu-items li button:hover {
@@ -354,7 +355,6 @@
     <div class="start-menu-sidebar">Winecraft 95</div>
     <ul class="start-menu-items">
       <li><a href="https://discord.gg/あなたの招待コード" target="_blank">💬 公式Discordに参加</a></li>
-      <li><a href="https://x.com/あなたのID" target="_blank">🐦 公式X (Twitter)</a></li>
       <li><button onclick="copyIP()">📋 サーバーIPをコピー</button></li>
       <hr style="margin: 4px 0;">
       <li><button onclick="location.reload()">🔄 再起動 (リロード)</button></li>
@@ -470,7 +470,7 @@
     updateClock();
     setInterval(updateClock, 10000);
 
- // 7. Winecraft 95 起動画面アニメーション（1文字ずつタイピング版）
+    // 7. Winecraft 95 起動画面アニメーション（1行ずつ表示版）
     const biosMessages = [
       "CPU : Redstone Processor 3.20GHz",
       "Memory Test : 65536K OK",
@@ -486,41 +486,24 @@
       const biosPhase = document.getElementById("bios-phase");
       const splashPhase = document.getElementById("splash-phase");
 
-      const charSpeed = 28;   // 1文字あたりのスピード（ミリ秒：数字を小さくすると速くなるわ）
-      const linePause = 200;  // 1行打ち終わったあとの小休止（ミリ秒）
-      let currentDelay = 250; // 最初の文字が打ち始まるまでの待ち時間
-
-      biosMessages.forEach((msg) => {
-        // 新しい行の箱を作るタイミングを予約
-        const lineStartTimer = setTimeout(() => {
+      biosMessages.forEach((msg, index) => {
+        const t = setTimeout(() => {
           const line = document.createElement("div");
+          line.textContent = msg;
           logEl.appendChild(line);
-
-          // 1文字ずつ順番に追加していく
-          for (let i = 0; i < msg.length; i++) {
-            const charTimer = setTimeout(() => {
-              line.textContent += msg[i];
-            }, i * charSpeed);
-            bootTimers.push(charTimer);
-          }
-        }, currentDelay);
-
-        bootTimers.push(lineStartTimer);
-        // 次の行が始まる時間を「文字数 × 1文字の速度 + 行間の休み」分だけ後ろにずらす
-        currentDelay += msg.length * charSpeed + linePause;
+        }, index * 280);
+        bootTimers.push(t);
       });
 
-      // 全部打ち終わってから少し余韻を残してロゴ画面へ切り替え
       const tSplash = setTimeout(() => {
         biosPhase.style.display = "none";
         splashPhase.style.display = "flex";
-      }, currentDelay + 350);
+      }, 1700);
       bootTimers.push(tSplash);
 
-      // ロゴ画面を2.3秒見せてからデスクトップを表示
       const tEnd = setTimeout(() => {
         finishBoot();
-      }, currentDelay + 2650);
+      }, 4000);
       bootTimers.push(tEnd);
     }
 
