@@ -1,161 +1,141 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>Minecraft Server 95</title>
-<style>
-  body {
-    background-color: #008080;
-    font-family: "MS PGothic", "Meiryo", sans-serif;
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-  }
+  <meta charset="UTF-8">
+  <title>みねくらふと鯖公式 | まいくらしましょうね</title>
 
-  .win95-window {
-    position: absolute;
-    background-color: #c0c0c0;
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #000000;
-    border-bottom: 2px solid #000000;
-    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
-    padding: 3px;
-    width: 320px;
-  }
+  <!-- Google検索結果の説明文（80〜120文字目安） -->
+  <meta name="description" content="24時間稼働中（嘘）のマインクラフトマルチサーバー「みねくらふと鯖」公式サイト！">
 
-  .title-bar {
-    background: linear-gradient(90deg, #000080, #1084d0);
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 14px;
-    padding: 3px 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: move;
-    user-select: none;
-  }
+  <!-- Google検索結果＆ブラウザタブのアイコン（正方形のPNG推奨） -->
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-  .title-buttons button {
-    background-color: #c0c0c0;
-    border: 1px outset #ffffff;
-    font-size: 11px;
-    font-weight: bold;
-    width: 18px;
-    height: 18px;
-    padding: 0;
-  }
+  <!-- ★ 98.css の読み込み（これだけでWin95/98風のUIになるわ！） -->
+  <link rel="stylesheet" href="https://unpkg.com/98.css" />
 
-  .window-body {
-    padding: 12px;
-    font-size: 14px;
-    color: #000000;
-  }
+  <style>
+    /* 98.cssに任せないレイアウト用の最小限のCSS */
+    body {
+      background-color: #008080; /* 定番のデスクトップ背景色 */
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "MS PGothic", "Meiryo", sans-serif;
+    }
 
-  .inset-box {
-    background-color: #ffffff;
-    border-top: 2px solid #808080;
-    border-left: 2px solid #808080;
-    border-right: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
-    padding: 10px;
-    text-align: center;
-    margin-top: 6px;
-    margin-bottom: 10px;
-  }
+    /* ウィンドウを画面上に自由に配置・ドラッグできるようにする設定 */
+    .draggable-window {
+      position: absolute;
+    }
 
-  .player-count {
-    font-size: 26px;
-    font-weight: bold;
-    color: #000080;
-  }
+    .title-bar {
+      cursor: move;
+      user-select: none;
+    }
 
-  .status-online { color: #008000; font-weight: bold; }
-  .status-offline { color: #ff0000; font-weight: bold; }
+    /* 人数表示用のボックス */
+    .player-box {
+      background-color: #ffffff;
+      padding: 10px;
+      text-align: center;
+      margin: 8px 0;
+      border: 2px inset #dfdfdf;
+    }
 
-  .win95-btn {
-    background-color: #c0c0c0;
-    border-top: 2px solid #ffffff;
-    border-left: 2px solid #ffffff;
-    border-right: 2px solid #000000;
-    border-bottom: 2px solid #000000;
-    padding: 4px 12px;
-    font-size: 13px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .win95-btn:active {
-    border-top: 2px solid #000000;
-    border-left: 2px solid #000000;
-    border-right: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
-  }
+    .player-count {
+      font-size: 26px;
+      font-weight: bold;
+      color: #000080;
+    }
 
-  .taskbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 30px;
-    background-color: #c0c0c0;
-    border-top: 2px solid #ffffff;
-    display: flex;
-    align-items: center;
-    padding: 2px 6px;
-  }
-</style>
+    .status-online { color: #008000; font-weight: bold; }
+    .status-offline { color: #ff0000; font-weight: bold; }
+
+    /* 下部のタスクバー */
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 2px 6px;
+      z-index: 9999;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ウィンドウ1：サーバーステータス -->
-  <div class="win95-window" style="top: 40px; left: 40px; z-index: 2;">
+  <!-- ウィンドウ1：マイクラ サーバーステータス -->
+  <div class="window draggable-window" style="top: 40px; left: 40px; width: 320px; z-index: 2;">
     <div class="title-bar">
-      <span>⛏️ サーバーステータス.exe</span>
-      <div class="title-buttons"><button>×</button></div>
+      <div class="title-bar-text">⛏️ サーバーステータス.exe</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close"></button>
+      </div>
     </div>
     <div class="window-body">
-      <div>状態: <span id="server-status">確認中...</span></div>
-      <div class="inset-box">
-        <div style="font-size: 12px; color: #555;">現在のログイン人数</div>
+      <p style="margin-top: 0;">状態: <span id="server-status">確認中...</span></p>
+      
+      <div class="player-box">
+        <div style="font-size: 12px; color: #555;">現在のオンライン人数</div>
         <span class="player-count" id="player-num">-- / --</span> 人
       </div>
-      <div style="text-align: right;">
-        <button class="win95-btn" onclick="fetchServerStatus()">手動更新</button>
+
+      <div style="display: flex; justify-content: flex-end; gap: 6px;">
+        <button onclick="fetchServerStatus()">手動更新</button>
       </div>
+    </div>
+    <!-- 98.css特有のウィンドウ下部ステータスバー -->
+    <div class="status-bar">
+      <p class="status-bar-field">自動更新: 60秒間隔</p>
+      <p class="status-bar-field" id="version-info">Java版対応</p>
     </div>
   </div>
 
-  <!-- ウィンドウ2：参加方法・IPアドレス -->
-  <div class="win95-window" style="top: 190px; left: 260px; z-index: 1; width: 340px;">
+  <!-- ウィンドウ2：参加方法・サーバーIP -->
+  <div class="window draggable-window" style="top: 210px; left: 260px; width: 350px; z-index: 1;">
     <div class="title-bar">
-      <span>🌐 サーバー接続情報</span>
-      <div class="title-buttons"><button>×</button></div>
+      <div class="title-bar-text">🌐 サーバー接続情報</div>
+      <div class="title-bar-controls">
+        <button aria-label="Help"></button>
+        <button aria-label="Close"></button>
+      </div>
     </div>
     <div class="window-body">
-      <div>Java版 サーバーアドレス：</div>
-      <div class="inset-box" style="display: flex; justify-content: space-between; align-items: center;">
-        <code id="ip-text" style="font-size: 15px; font-weight: bold;">play.example.net</code>
-        <button class="win95-btn" onclick="copyIP()">コピー</button>
-      </div>
-      <div id="copy-msg" style="font-size: 12px; color: #008000; height: 16px;"></div>
+      <fieldset>
+        <legend>マルチプレイ接続アドレス</legend>
+        <div class="field-row" style="justify-content: space-between;">
+          <input id="ip-input" type="text" value="play.example.net" readonly style="width: 210px; font-weight: bold;" />
+          <button onclick="copyIP()">コピー</button>
+        </div>
+      </fieldset>
+      <p id="copy-msg" style="font-size: 12px; color: #008000; margin-bottom: 0; height: 16px;"></p>
     </div>
   </div>
 
+  <!-- タスクバー -->
   <div class="taskbar">
-    <button class="win95-btn" style="font-weight: bold;">スタート</button>
+    <button style="font-weight: bold; padding: 0 12px;">スタート</button>
   </div>
 
 <script>
   // ★ここをプロデューサーのサーバーアドレス（.netドメインなど）に書き換えなさい！
   const SERVER_IP = "mc.hypixel.net"; 
 
-  document.getElementById("ip-text").textContent = SERVER_IP;
+  document.getElementById("ip-input").value = SERVER_IP;
 
-  // マイクラサーバーの人数を取得する処理（統合版なら /bedrock/3/ に変更）
+  // マイクラサーバーの人数を取得する処理
   async function fetchServerStatus() {
     const statusEl = document.getElementById("server-status");
     const numEl = document.getElementById("player-num");
+    const verEl = document.getElementById("version-info");
     statusEl.textContent = "通信中...";
 
     try {
@@ -166,8 +146,9 @@
         statusEl.textContent = "● オンライン稼働中";
         statusEl.className = "status-online";
         numEl.textContent = `${data.players.online} / ${data.players.max}`;
+        if (data.version) verEl.textContent = `Ver: ${data.version}`;
       } else {
-        statusEl.textContent = "■ オフライン（メンテナンス中）";
+        statusEl.textContent = "■ オフライン";
         statusEl.className = "status-offline";
         numEl.textContent = "0 / 0";
       }
@@ -181,20 +162,21 @@
   function copyIP() {
     navigator.clipboard.writeText(SERVER_IP);
     const msg = document.getElementById("copy-msg");
-    msg.textContent = "アドレスをクリップボードにコピーしたわよ！";
+    msg.textContent = "アドレスをコピーしたわよ！";
     setTimeout(() => msg.textContent = "", 3000);
   }
 
-  // 初回読み込み＆1分ごとに自動更新
   fetchServerStatus();
   setInterval(fetchServerStatus, 60000);
 
-  // ウィンドウドラッグ処理
+  // ウィンドウドラッグ＆最前面化処理
   let topZ = 10;
-  document.querySelectorAll('.win95-window').forEach(win => {
+  document.querySelectorAll('.draggable-window').forEach(win => {
     const bar = win.querySelector('.title-bar');
     win.addEventListener('mousedown', () => win.style.zIndex = ++topZ);
     bar.addEventListener('mousedown', e => {
+      // タイトルバーのボタンクリック時はドラッグしない
+      if (e.target.tagName === 'BUTTON') return;
       let shiftX = e.clientX - win.getBoundingClientRect().left;
       let shiftY = e.clientY - win.getBoundingClientRect().top;
       function onMouseMove(ev) {
